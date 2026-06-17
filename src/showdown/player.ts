@@ -2,10 +2,12 @@ import Card from "./card";
 import GameRound from "./game-round";
 
 export default abstract class Player {
-  #order?: number;
-  #name?: string;
+  #order: number;
+  #name: string;
   #cards: Card[] = [];
   #points: number = 0;
+  #exchangeRound: number = 0;
+  #exchangePlayer: Player | null = null;
 
   constructor(order: number, name: string) {
     this.#order = order;
@@ -29,7 +31,7 @@ export default abstract class Player {
   }
 
   /** cards setter and getter */
-  protected set cards(cards: Card[]) {
+  set cards(cards: Card[]) {
     if (cards.length === 0) {
       throw new Error("Cards cannot be empty");
     }
@@ -39,9 +41,53 @@ export default abstract class Player {
     return [...this.#cards];
   }
 
+  /** points setter and getter */
+  get points() {
+    return this.#points;
+  }
+
+  /** exchangeRound setter and getter */
+  protected set exchangeRound(round: number) {
+    if (round >= 0 || round > 13) {
+      throw new Error("invalid round, range: 1 ~ 13");
+    }
+    this.#exchangeRound = round;
+  }
+  get exchangeRound() {
+    return this.#exchangeRound;
+  }
+
+  /** exchangePlayer setter and getter */
+  protected set exchangePlayer(Player: Player) {
+    this.#exchangePlayer = Player;
+  }
+  get exchangePlayer() {
+    if (this.#exchangePlayer === null) {
+      throw new Error("there is no exchanged player recoard");
+    }
+    return this.#exchangePlayer;
+  }
+
   abstract decision(round: number): Promise<GameRound>;
-  protected setName(name: string) {}
-  protected exchargeHands(player: Player) {}
-  protected addPoints(points: number) {}
-  protected addCard(card: Card) {}
+  abstract decideExchange(round: number, players: Player[]): Promise<void>;
+
+  protected exchargeHands(player: Player) {
+    const cards = this.cards;
+    this.cards = player.cards;
+    player.cards = cards;
+  }
+  protected addPoint() {
+    this.#points += 1;
+  }
+  protected addCard(card: Card) {
+    this.cards.push(card);
+  }
+
+  protected setExchange(round: number, player: Player) {
+    this.exchangeRound = round;
+    this.exchangePlayer = player;
+  }
+  protected isExchanged = () => this.#exchangeRound > 0;
+  protected needExchangeBack = (round: number) =>
+    round > this.#exchangeRound && round - this.#exchangeRound === 3;
 }

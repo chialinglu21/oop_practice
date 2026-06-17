@@ -4,9 +4,9 @@ import Player from "./player";
 export default class GameRound {
   #round: number;
   #player: Player;
-  #card: Card;
+  #card: Card | null;
 
-  constructor(round: number, player: Player, card: Card) {
+  constructor(round: number, player: Player, card: Card | null) {
     this.#round = round;
     this.#player = player;
     this.#card = card;
@@ -32,10 +32,7 @@ export default class GameRound {
     return this.#player;
   }
 
-  protected set card(card: Card) {
-    if (!card) {
-      throw new Error("invalid card");
-    }
+  protected set card(card: Card | null) {
     this.#card = card;
   }
   get card() {
