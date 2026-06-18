@@ -137,5 +137,6 @@ export default class Game {
 
     // 5. 13 回合後，P1~P4 皆已出完全部的牌，遊戲結束。取得最多分數的玩家為勝者，將勝者的名稱顯示出來。
     this.showWinner();
+    console.log("=== 遊戲結束 === \n");
   }
 }
