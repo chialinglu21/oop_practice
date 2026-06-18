@@ -6,6 +6,28 @@ export default class AI extends Player {
     super(order, name);
   }
 
+  async decideName(existNames: string[]): Promise<string> {
+    const names = [
+      "Alice",
+      "Bob",
+      "Charlie",
+      "Diana",
+      "Eve",
+      "Frank",
+      "Grace",
+      "Hank",
+    ];
+
+    let choosedName: string;
+    while (true) {
+      choosedName = names[Math.floor(Math.random() * names.length)];
+
+      if (!existNames.includes(choosedName)) break;
+    }
+
+    return choosedName;
+  }
+
   async decideExchange(round: number, players: Player[]): Promise<void> {
     // 1. 決定要不要換牌
     if (!this.isExchanged) {

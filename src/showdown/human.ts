@@ -10,6 +10,23 @@ export default class Human extends Player {
     super(order, name);
   }
 
+  async decideName(existNames: string[]): Promise<string> {
+    let name = "";
+    while (name.length === 0) {
+      const answer = await this.#rl.question("你想叫什麼名字？");
+      const isExist = existNames.includes(answer.trim());
+      if (answer.trim().length > 0 && !isExist) {
+        name = answer;
+        break;
+      }
+
+      console.log(
+        isExist ? "名字已被使用，請重新取名～" : "輸入無效，請重新輸入。\n",
+      );
+    }
+    return name;
+  }
+
   async decideExchange(round: number, players: Player[]): Promise<void> {
     // 1. 決定要不要換牌
     if (!this.isExchanged) {

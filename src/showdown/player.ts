@@ -14,8 +14,12 @@ export default abstract class Player {
     this.#name = name;
   }
 
+  get order() {
+    return this.#order;
+  }
+
   /** name setter and getter */
-  protected set name(name: string) {
+  set name(name: string) {
     if (name.trim() === "") {
       throw new Error("Name cannot be empty");
     }
@@ -48,7 +52,7 @@ export default abstract class Player {
 
   /** exchangeRound setter and getter */
   protected set exchangeRound(round: number) {
-    if (round >= 0 || round > 13) {
+    if (round <= 0 || round > 13) {
       throw new Error("invalid round, range: 1 ~ 13");
     }
     this.#exchangeRound = round;
@@ -68,6 +72,7 @@ export default abstract class Player {
     return this.#exchangePlayer;
   }
 
+  abstract decideName(existNames: string[]): Promise<string>;
   abstract decision(round: number): Promise<GameRound>;
   abstract decideExchange(round: number, players: Player[]): Promise<void>;
 
@@ -79,7 +84,7 @@ export default abstract class Player {
   protected addPoint() {
     this.#points += 1;
   }
-  protected addCard(card: Card) {
+  addCard(card: Card) {
     this.cards.push(card);
   }
 
