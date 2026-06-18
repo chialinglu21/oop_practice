@@ -16,6 +16,10 @@ export default class Deck {
   }
 
   shuffle() {
+    if (this.cards.length === 0) {
+      throw new Error("牌堆裡沒有牌！！");
+    }
+
     for (let i = this.#cards.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [this.#cards[i], this.#cards[j]] = [this.#cards[j], this.#cards[i]];

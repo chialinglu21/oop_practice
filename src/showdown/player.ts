@@ -36,9 +36,6 @@ export default abstract class Player {
 
   /** cards setter and getter */
   set cards(cards: Card[]) {
-    if (cards.length === 0) {
-      throw new Error("Cards cannot be empty");
-    }
     this.#cards = cards;
   }
   get cards() {
@@ -81,11 +78,14 @@ export default abstract class Player {
     this.cards = player.cards;
     player.cards = cards;
   }
-  protected addPoint() {
+  addPoint() {
     this.#points += 1;
   }
   addCard(card: Card) {
-    this.cards.push(card);
+    const cards = [...this.cards];
+    cards.push(card);
+    this.cards = cards;
+    // this.cards.push(card);
   }
 
   protected setExchange(round: number, player: Player) {
@@ -94,5 +94,7 @@ export default abstract class Player {
   }
   protected isExchanged = () => this.#exchangeRound > 0;
   protected needExchangeBack = (round: number) =>
-    round > this.#exchangeRound && round - this.#exchangeRound === 3;
+    this.#exchangeRound > 0 &&
+    round > this.#exchangeRound &&
+    round - this.#exchangeRound === 3;
 }

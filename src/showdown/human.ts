@@ -28,8 +28,14 @@ export default class Human extends Player {
   }
 
   async decideExchange(round: number, players: Player[]): Promise<void> {
+    console.warn(
+      "debug: in decideExchanged - human",
+      this.name,
+      this.isExchanged(),
+      this.exchangeRound,
+    );
     // 1. 決定要不要換牌
-    if (!this.isExchanged) {
+    if (!this.isExchanged()) {
       // 還未換過牌
       const othersPlayers = players.filter((f) => f !== this);
       const othersPlayersString = othersPlayers.map(
@@ -38,7 +44,7 @@ export default class Human extends Player {
 
       let selected = 0;
       const answer = await this.#rl.question(
-        `你是否要換牌: (0) 不換牌 ${othersPlayersString}`,
+        `你是否要換牌: (0) 不換牌 ${othersPlayersString}\n`,
       );
       selected = parseInt(answer, 10);
       if (
@@ -47,15 +53,21 @@ export default class Human extends Player {
         selected <= othersPlayers.length
       ) {
         // 要換牌
-        const selectedPlayer = othersPlayers[selected + 1];
+        const selectedPlayer = othersPlayers[selected - 1];
 
         this.exchangeRound = round;
         this.exchangePlayer = selectedPlayer;
         this.exchargeHands(selectedPlayer);
+        console.log(
+          `${this.name} 指定要和 ${selectedPlayer.name} 交換手牌！\n`,
+        );
       }
     } else if (this.needExchangeBack(round)) {
       // 三回合到需要換回來
       this.exchargeHands(this.exchangePlayer);
+      console.log(
+        `三回合後 ${this.name} 要和 ${this.exchangePlayer.name} 交換手牌回來！\n`,
+      );
     }
   }
 
@@ -69,28 +81,25 @@ export default class Human extends Player {
     let selected: number;
     while (true) {
       const answer = await this.#rl.question(
-        `請輸入你要出的牌 (0) Pass  or (1 ~ ${handCardList.length})`,
+        `請輸入你要出的牌 (0) Pass  or (1 ~ ${this.cards.length})`,
       );
       selected = parseInt(answer, 10);
-      if (
-        !isNaN(selected) &&
-        selected >= 0 &&
-        selected <= handCardList.length
-      ) {
+      if (!isNaN(selected) && selected >= 0 && selected <= this.cards.length) {
         break;
       }
 
       console.log("輸入無效，請重新輸入。\n");
     }
 
-    console.log(
-      selected === 0 ? `${this.name} Pass!` : `${this.name} 蓋牌完成！`,
-    );
-    return new GameRound(
-      round,
-      this,
-      selected === 0 ? null : this.cards[selected - 1],
-    );
+    if (selected === 0) {
+      console.log("Pass!");
+      return new GameRound(round, this, null);
+    } else {
+      const selectedCard = this.cards[selected - 1];
+      this.cards = this.cards.filter((card) => card.no !== selectedCard.no);
+      console.log(`${this.name} 蓋牌完成！`);
+      return new GameRound(round, this, selectedCard);
+    }
   }
 
   closeGame() {
