@@ -28,12 +28,6 @@ export default class Human extends Player {
   }
 
   async decideExchange(round: number, players: Player[]): Promise<void> {
-    console.warn(
-      "debug: in decideExchanged - human",
-      this.name,
-      this.isExchanged(),
-      this.exchangeRound,
-    );
     // 1. 決定要不要換牌
     if (!this.isExchanged()) {
       // 還未換過牌

@@ -82,10 +82,7 @@ export default abstract class Player {
     this.#points += 1;
   }
   addCard(card: Card) {
-    const cards = [...this.cards];
-    cards.push(card);
-    this.cards = cards;
-    // this.cards.push(card);
+    this.#cards.push(card);
   }
 
   protected setExchange(round: number, player: Player) {
