@@ -1,0 +1,318 @@
+[
+  {
+    "id": 1,
+    "gender": "male",
+    "age": 25,
+    "intro": "Enjoys quiet weekends with a good book and a cup of coffee.",
+    "habits": [
+      { "id": 1, "name": "reading" },
+      { "id": 4, "name": "cooking" }
+    ],
+    "coord": { "x": 121.5654, "y": 25.033 }
+  },
+  {
+    "id": 2,
+    "gender": "female",
+    "age": 29,
+    "intro": "Loves the outdoors, especially mountain trails at sunrise.",
+    "habits": [
+      { "id": 2, "name": "hiking" },
+      { "id": 9, "name": "photography" }
+    ],
+    "coord": { "x": 121.5170, "y": 25.0478 }
+  },
+  {
+    "id": 3,
+    "gender": "male",
+    "age": 34,
+    "intro": "Competitive gamer looking for someone who shares the hobby.",
+    "habits": [
+      { "id": 3, "name": "gaming" }
+    ],
+    "coord": { "x": 120.3014, "y": 22.6273 }
+  },
+  {
+    "id": 4,
+    "gender": "female",
+    "age": 22,
+    "intro": "Aspiring chef who experiments with new recipes every weekend.",
+    "habits": [
+      { "id": 4, "name": "cooking" },
+      { "id": 6, "name": "painting" }
+    ],
+    "coord": { "x": 120.6736, "y": 24.1477 }
+  },
+  {
+    "id": 5,
+    "gender": "male",
+    "age": 41,
+    "intro": "Marathon enthusiast, always training for the next race.",
+    "habits": [
+      { "id": 5, "name": "running" }
+    ],
+    "coord": { "x": 121.3010, "y": 25.0603 }
+  },
+  {
+    "id": 6,
+    "gender": "female",
+    "age": 27,
+    "intro": "Finds peace in painting landscapes on lazy afternoons.",
+    "habits": [
+      { "id": 6, "name": "painting" },
+      { "id": 1, "name": "reading" }
+    ],
+    "coord": { "x": 120.9675, "y": 23.6978 }
+  },
+  {
+    "id": 7,
+    "gender": "male",
+    "age": 30,
+    "intro": "Swims every morning before work, rain or shine.",
+    "habits": [
+      { "id": 7, "name": "swimming" }
+    ],
+    "coord": { "x": 121.6739, "y": 24.7521 }
+  },
+  {
+    "id": 8,
+    "gender": "female",
+    "age": 24,
+    "intro": "Yoga instructor searching for a like-minded partner.",
+    "habits": [
+      { "id": 8, "name": "yoga" },
+      { "id": 10, "name": "traveling" }
+    ],
+    "coord": { "x": 120.2436, "y": 22.9971 }
+  },
+  {
+    "id": 9,
+    "gender": "male",
+    "age": 38,
+    "intro": "Amateur photographer chasing sunsets around the island.",
+    "habits": [
+      { "id": 9, "name": "photography" }
+    ],
+    "coord": { "x": 121.7644, "y": 25.1216 }
+  },
+  {
+    "id": 10,
+    "gender": "female",
+    "age": 26,
+    "intro": "Constantly planning the next trip, big or small.",
+    "habits": [
+      { "id": 10, "name": "traveling" },
+      { "id": 9, "name": "photography" }
+    ],
+    "coord": { "x": 121.2168, "y": 22.9908 }
+  },
+  {
+    "id": 11,
+    "gender": "male",
+    "age": 45,
+    "intro": "Bookworm with a growing collection of old novels.",
+    "habits": [
+      { "id": 1, "name": "reading" }
+    ],
+    "coord": { "x": 120.5161, "y": 23.4791 }
+  },
+  {
+    "id": 12,
+    "gender": "female",
+    "age": 33,
+    "intro": "Weekend hiker who never says no to a new trail.",
+    "habits": [
+      { "id": 2, "name": "hiking" },
+      { "id": 5, "name": "running" }
+    ],
+    "coord": { "x": 120.9417, "y": 23.8869 }
+  },
+  {
+    "id": 13,
+    "gender": "male",
+    "age": 21,
+    "intro": "Streams games on weekends and loves strategy titles.",
+    "habits": [
+      { "id": 3, "name": "gaming" },
+      { "id": 1, "name": "reading" }
+    ],
+    "coord": { "x": 121.4137, "y": 25.1656 }
+  },
+  {
+    "id": 14,
+    "gender": "female",
+    "age": 36,
+    "intro": "Home cook who bakes bread from scratch every Sunday.",
+    "habits": [
+      { "id": 4, "name": "cooking" }
+    ],
+    "coord": { "x": 120.4818, "y": 23.4623 }
+  },
+  {
+    "id": 15,
+    "gender": "male",
+    "age": 28,
+    "intro": "Trains for triathlons, running is the favorite part.",
+    "habits": [
+      { "id": 5, "name": "running" },
+      { "id": 7, "name": "swimming" }
+    ],
+    "coord": { "x": 120.2100, "y": 22.9930 }
+  },
+  {
+    "id": 16,
+    "gender": "female",
+    "age": 31,
+    "intro": "Weekend painter with a small home studio.",
+    "habits": [
+      { "id": 6, "name": "painting" }
+    ],
+    "coord": { "x": 121.5327, "y": 25.0330 }
+  },
+  {
+    "id": 17,
+    "gender": "male",
+    "age": 50,
+    "intro": "Retired swim coach still swimming laps every day.",
+    "habits": [
+      { "id": 7, "name": "swimming" },
+      { "id": 8, "name": "yoga" }
+    ],
+    "coord": { "x": 121.6068, "y": 25.0378 }
+  },
+  {
+    "id": 18,
+    "gender": "female",
+    "age": 23,
+    "intro": "New to yoga but already hooked on the calm it brings.",
+    "habits": [
+      { "id": 8, "name": "yoga" }
+    ],
+    "coord": { "x": 120.6188, "y": 24.8138 }
+  },
+  {
+    "id": 19,
+    "gender": "male",
+    "age": 39,
+    "intro": "Travel photographer who has visited over twenty countries.",
+    "habits": [
+      { "id": 9, "name": "photography" },
+      { "id": 10, "name": "traveling" }
+    ],
+    "coord": { "x": 121.3600, "y": 24.9930 }
+  },
+  {
+    "id": 20,
+    "gender": "female",
+    "age": 20,
+    "intro": "Backpacker saving up for the next solo adventure.",
+    "habits": [
+      { "id": 10, "name": "traveling" }
+    ],
+    "coord": { "x": 120.9014, "y": 23.5711 }
+  },
+  {
+    "id": 21,
+    "gender": "male",
+    "age": 55,
+    "intro": "Enjoys a slower pace of life with books and gardening.",
+    "habits": [
+      { "id": 1, "name": "reading" },
+      { "id": 6, "name": "painting" }
+    ],
+    "coord": { "x": 120.3175, "y": 22.6163 }
+  },
+  {
+    "id": 22,
+    "gender": "female",
+    "age": 35,
+    "intro": "Leads weekend hiking groups around the local mountains.",
+    "habits": [
+      { "id": 2, "name": "hiking" }
+    ],
+    "coord": { "x": 121.1441, "y": 24.9575 }
+  },
+  {
+    "id": 23,
+    "gender": "male",
+    "age": 24,
+    "intro": "RPG fan who also enjoys building small game mods.",
+    "habits": [
+      { "id": 3, "name": "gaming" }
+    ],
+    "coord": { "x": 120.6839, "y": 24.1443 }
+  },
+  {
+    "id": 24,
+    "gender": "female",
+    "age": 42,
+    "intro": "Runs a small home bakery and loves sharing recipes.",
+    "habits": [
+      { "id": 4, "name": "cooking" },
+      { "id": 9, "name": "photography" }
+    ],
+    "coord": { "x": 121.7381, "y": 25.1327 }
+  },
+  {
+    "id": 25,
+    "gender": "male",
+    "age": 33,
+    "intro": "Early riser who runs five kilometers before breakfast.",
+    "habits": [
+      { "id": 5, "name": "running" }
+    ],
+    "coord": { "x": 120.2508, "y": 22.9922 }
+  },
+  {
+    "id": 26,
+    "gender": "female",
+    "age": 19,
+    "intro": "Art student exploring watercolor and acrylic painting.",
+    "habits": [
+      { "id": 6, "name": "painting" },
+      { "id": 8, "name": "yoga" }
+    ],
+    "coord": { "x": 121.4854, "y": 25.0654 }
+  },
+  {
+    "id": 27,
+    "gender": "male",
+    "age": 47,
+    "intro": "Former competitive swimmer, still trains twice a week.",
+    "habits": [
+      { "id": 7, "name": "swimming" }
+    ],
+    "coord": { "x": 120.5030, "y": 23.4820 }
+  },
+  {
+    "id": 28,
+    "gender": "female",
+    "age": 28,
+    "intro": "Yoga and mindfulness are the core of her daily routine.",
+    "habits": [
+      { "id": 8, "name": "yoga" },
+      { "id": 1, "name": "reading" }
+    ],
+    "coord": { "x": 120.9686, "y": 23.6971 }
+  },
+  {
+    "id": 29,
+    "gender": "male",
+    "age": 26,
+    "intro": "Freelance photographer with a passion for street photography.",
+    "habits": [
+      { "id": 9, "name": "photography" }
+    ],
+    "coord": { "x": 121.2451, "y": 22.9997 }
+  },
+  {
+    "id": 30,
+    "gender": "female",
+    "age": 44,
+    "intro": "Frequent flyer who plans trips a year in advance.",
+    "habits": [
+      { "id": 10, "name": "traveling" },
+      { "id": 4, "name": "cooking" }
+    ],
+    "coord": { "x": 121.6134, "y": 25.0357 }
+  }
+]
