@@ -1,6 +1,6 @@
-import AI from "./showdown/AI";
+import AI from "./showdown/ai";
 import Game from "./showdown/game";
-import Human from "./showdown/Human";
+import Human from "./showdown/human";
 import Player from "./showdown/player";
 
 console.log("OOP Practice - TypeScript");
