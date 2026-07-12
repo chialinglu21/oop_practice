@@ -1,6 +1,6 @@
 import Individual, { IndividualData } from "./individual";
 import MatchStrategy from "./match-based-stretegy";
-import INDIVIDUAL_DATA from "./individual.json";
+import INDIVIDUAL_DATA from "./individuals.json";
 
 export default class MatchmakingSystem {
   #individual: Individual[] = [];
@@ -12,7 +12,22 @@ export default class MatchmakingSystem {
     
   }
 
-  startMatch() {}
+  startMatch() {
+    console.log('=============== 開始配對 ===============');
+
+    if(this.#individual.length===0){
+      throw Error('⚠️ 沒有任何配對名單！！！');
+    }
+
+    this.#individual.forEach(target => {
+      const candidates = this.#individual.filter(f=> f !== target);
+      const matched = this.#matchStrategy.match(target, candidates);
+      this.showMatchResult(target, matched);
+    });
+
+    
+    console.log('=============== 結束配對 ===============');
+  }
 
   private showMatchResult(target: Individual, matched: Individual) {
     console.log(`${target.id} 配對到 ${matched.id}`);
