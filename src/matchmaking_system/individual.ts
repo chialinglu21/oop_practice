@@ -1,11 +1,11 @@
 import Habit from "./habit";
 
-interface Coord {
+type Gender = "male" | "female";
+
+export interface Coord {
   x: number;
   y: number;
 }
-
-type Gender = "male" | "female";
 
 export interface IndividualData {
   id: number;
@@ -70,7 +70,7 @@ export default class Individual {
     return this.#intro;
   }
 
-  get habit() {
+  get habits() {
     return this.#habits.map((m) => m.name).concat(", ");
   }
 
