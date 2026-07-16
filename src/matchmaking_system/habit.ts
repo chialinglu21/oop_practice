@@ -26,7 +26,7 @@ export default class Habit {
     return this.#name;
   }
 
-  static fromJSON(data: {id: number, name: string}){
+  static fromJSON(data: { id: number; name: string }) {
     return new this(data.id, data.name);
   }
 }
