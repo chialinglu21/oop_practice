@@ -1,3 +1,3 @@
-import matchMakingSystem from "./matchmaking_system/";
+import matchMakingSystem from "./matchmaking-system";
 
 matchMakingSystem();
