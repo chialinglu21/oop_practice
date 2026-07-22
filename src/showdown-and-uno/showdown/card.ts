@@ -1,6 +1,6 @@
-type Suit = "CLUB" | "DIAMOND" | "HEART" | "SPADE";
+export type Suit = "CLUB" | "DIAMOND" | "HEART" | "SPADE";
 
-type Rank =
+export type Rank =
   "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "10" | "J" | "Q" | "K" | "A";
 
 export default class Card {

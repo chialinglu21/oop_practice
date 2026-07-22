@@ -19,24 +19,24 @@ export default abstract class Player {
     this.#id = id;
   }
 
-  protected get id() {
+  get id() {
     return this.#id;
   }
 
-  protected set name(name: string) {
+  set name(name: string) {
     if (name.length === 0) {
       throw Error("Player Name should not be empty string.");
     }
     this.#name = name;
   }
-  protected get name() {
+  get name() {
     return this.#name;
   }
 
   protected set points(point: number) {
     this.#points = point;
   }
-  protected get points() {
+  get points() {
     return this.#points;
   }
 
@@ -54,13 +54,14 @@ export default abstract class Player {
     return this.#battleCard;
   }
 
-  protected addPoint() {
+  addPoint() {
     this.points = this.points + 1;
   }
-  protected addCard(card: Card) {
+  addCard(card: Card) {
     const cards = [...this.handCards];
     cards.push(card);
     this.handCards = cards;
   }
   abstract decide(): void;
+  abstract createName(): void;
 }
