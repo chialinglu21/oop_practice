@@ -5,7 +5,6 @@ export default abstract class Player {
   #name: string;
   #points = 0;
   #handCards: Card[] = [];
-  #battleCard!: Card;
 
   constructor(id: number, name: string) {
     this.id = id;
@@ -13,7 +12,7 @@ export default abstract class Player {
   }
 
   protected set id(id: number) {
-    if (!!id || id < 0) {
+    if (!id || id < 0) {
       throw Error("Player ID should be a number and > 0");
     }
     this.#id = id;
@@ -43,15 +42,8 @@ export default abstract class Player {
   protected set handCards(cards: Card[]) {
     this.#handCards = [...cards];
   }
-  protected get handCards() {
+  get handCards() {
     return this.#handCards;
-  }
-
-  protected set battleCard(card: Card) {
-    this.#battleCard = card;
-  }
-  protected get battleCard() {
-    return this.#battleCard;
   }
 
   addPoint() {
@@ -62,6 +54,6 @@ export default abstract class Player {
     cards.push(card);
     this.handCards = cards;
   }
-  abstract decide(): void;
+  abstract decide(): Card;
   abstract createName(): void;
 }

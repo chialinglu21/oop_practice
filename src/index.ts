@@ -1,3 +1,3 @@
-import matchMakingSystem from "./matchmaking-system";
+import showdownAndUno from "./showdown-and-uno/";
 
-matchMakingSystem();
+showdownAndUno();

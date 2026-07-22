@@ -22,8 +22,12 @@ export default class Deck {
       [this.#cards[i], this.#cards[j]] = [this.#cards[j], this.#cards[i]];
     }
   }
-  protected drawCard(): Card | undefined {
-    return this.#cards.pop();
+  drawCard(): Card  {
+    const card =this.#cards.pop(); 
+    if(!card){
+      throw Error('No card to draw!');
+    }
+    return card;
   }
   private generateCards(): Card[] {
     const cards: Card[] = [];
