@@ -1,51 +1,30 @@
+import { AbstractGame } from "../AbstractGame";
+import PlayerType from "../AbstractPlayer";
 import Card from "./card";
 import Deck from "./deck";
+import GamePoints from "./game-points";
 import Player from "./player";
 
 type RoundDecision = {
-  player: Player;
+  player: PlayerType<Card>;
   card: Card;
 };
 
-export default class Game {
-  #players: Player[];
-  #deck: Deck;
+export default class Game extends AbstractGame<Card> {
   #roundDecision: RoundDecision[] = [];
+  #gamePoint: GamePoints;
 
   constructor(players: Player[]) {
-    this.#players = [...players];
-    this.#deck = new Deck();
+    super(players, new Deck(), 13);
+
+    this.#gamePoint = new GamePoints(this.players);
   }
 
-  start() {
-    // - 請 P1~P4 為自己取名 (Name himself)
-    console.log("=====================玩家依序取名====================");
-    this.#players.sort();
-    for (const player of this.#players) {
-      player.createName();
-      console.log(`P${player.id} 取名為 ${player.name}`);
-    }
-    console.log("=====================玩家取名完畢====================\n");
-
-    // - 牌堆會進行洗牌 (Shuffle)
-    console.log("=====================進行洗牌====================");
-    this.#deck.shuffle();
-    console.log("=====================洗牌完畢====================\n");
-
-    // - P1~P4 輪流從牌堆中抽牌 (Draw Card)，直到所有人都擁有手牌 (Hand) 13 張牌為止。
-    console.log("=====================玩家輪流從牌堆中抽牌====================");
-    while (!this.meetDrawCardCriteria()) {
-      for (const player of this.#players) {
-        player.addCard(this.#deck.drawCard());
-      }
-    }
-    console.log("=====================抽牌完畢====================\n");
-
-    // 抽完牌後，在接下來的 13 回合中，每一回合依序執行以下：
+  play() {
     console.log("=====================開始Showdown====================");
     let round = 1;
-    while (round < 14) {
-      for (const player of this.#players) {
+    while (round <= this.handSzie) {
+      for (const player of this.players) {
         // - P1~P4 輪流 (Takes a turn) 出 (Show) 一張牌（此步驟彼此皆無法知曉彼此出的牌）。
         const card = player.decide();
         this.#roundDecision.push({ player, card });
@@ -55,33 +34,32 @@ export default class Game {
 
       // - 將 P1~P4 出的牌進行比大小決勝負，將最勝者的分數(Point)加一。
       const roundWinner = this.compareCards();
-      roundWinner.addPoint();
+      this.#gamePoint.addPoint(roundWinner);
 
       this.#roundDecision = [];
       round += 1;
     }
 
     console.log("=====================Showdown結束====================\n\n\n");
-
-    // - 13 回合後，P1~P4 皆已出完全部的牌，遊戲結束。取得最多分數的玩家為勝者，將勝者的名稱顯示出來。
-    const winner = this.showWinner();
-    console.log(`恭喜 ${winner.name} 以 ${winner.points} 獲得勝利！！！！！ `);
   }
 
-  private meetDrawCardCriteria() {
-    for (const player of this.#players) {
-      if (player.handCards.length < 13) {
-        return false;
-      }
+  announceWinner(): void {
+    if (this.players.length === 0) {
+      throw Error("No players in the game!!");
     }
-    return true;
+
+    const players = this.players.map((m) => ({ player: m, points: this.#gamePoint.getPlayerPoints(m) }));
+    const winner = players.reduce((best, curr) => (curr.points > best.points ? curr : best));
+
+    console.log(`恭喜 ${winner.player.name} 以 ${winner.points} 獲得勝利！！！！！ `);
   }
+
   private showCard() {
     for (let rd of this.#roundDecision) {
       console.log(`${rd.player.name} 出 ${rd.card.suit} ${rd.card.rank}`);
     }
   }
-  private compareCards(): Player {
+  private compareCards() {
     if (this.#roundDecision.length === 0) {
       throw Error("No round decision!!");
     }
@@ -101,11 +79,5 @@ export default class Game {
 
     console.log(`\n${winner.player.name} 以 ${winner.card.suit} ${winner.card.rank} 勝出!!\n\n`);
     return winner.player;
-  }
-  private showWinner(): Player {
-    const maxPoints = Math.max(...this.#players.map((p) => p.points));
-    const winners = this.#players.filter((p) => p.points === maxPoints);
-
-    return winners[0];
   }
 }

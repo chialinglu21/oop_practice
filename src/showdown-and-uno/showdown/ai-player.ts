@@ -1,15 +1,17 @@
+import RandomNameStrategy from "../RandomNameStrategy";
 import Card from "./card";
 import Player from "./player";
 
-const AI_NAMES = ["Alice", "Bob", "Charlie", "Diana", "Eve", "Frank", "Grace", "Hank"];
 export default class AiPlayer extends Player {
+  #nameStrategy = new RandomNameStrategy();
+
   createName(): void {
-    this.name = AI_NAMES[Math.floor(Math.random() * AI_NAMES.length)];
+    this.name = this.#nameStrategy.createName();
   }
   decide(): Card {
-    const index = Math.floor(Math.random() * this.handCards.length);
-    const card = this.handCards[index];
-    this.handCards = this.handCards.filter((_, i) => i !== index);
+    const index = Math.floor(Math.random() * this.cards.length);
+    const card = this.cards[index];
+    this.cards = this.cards.filter((_, i) => i !== index);
     return card;
   }
 }

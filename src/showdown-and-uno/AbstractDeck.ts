@@ -12,6 +12,7 @@ export abstract class AbstractDeck<T> implements DeckType<T> {
     this.#cards = this.generateCards();
   }
 
+  protected get cards(){return this.#cards}
   protected abstract generateCards(): T[];
 
   shuffle() {

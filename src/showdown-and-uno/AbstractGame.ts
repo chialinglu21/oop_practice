@@ -6,15 +6,23 @@ export default interface GameStrategy {
 }
 
 export abstract class AbstractGame<T> implements GameStrategy {
-  #player: PlayerType<T>[] = [];
+  #players: PlayerType<T>[] = [];
   #deck: DeckType<T>;
   #handSize: number;
 
   constructor(players: PlayerType<T>[], deck: DeckType<T>, handSize: number) {
-    this.#player = players;
+    this.#players = players;
     this.#deck = deck;
     this.#handSize = handSize;
   }
+
+  protected get players() {
+    return this.#players;
+  }
+  protected get deck() {
+    return this.#deck;
+  }
+  protected get handSzie(){return this.#handSize}
 
   start(): void {
     // 1. 請 P1~P4 為自己取名 (Name himself)
@@ -35,7 +43,7 @@ export abstract class AbstractGame<T> implements GameStrategy {
 
   protected namePlayer() {
     console.log("=== 請玩家依序取名 ===\n");
-    for (const player of this.#player) {
+    for (const player of this.#players) {
       player.createName();
     }
     console.log("*** 取名完成 ***\n");
@@ -49,7 +57,7 @@ export abstract class AbstractGame<T> implements GameStrategy {
     console.log(`=== 請玩家依序抽牌，直到每人有都有 ${handSize} 張牌 ===\n`);
 
     for (let index = 0; index < handSize; index++) {
-      for (const player of this.#player) {
+      for (const player of this.#players) {
         player.addCard(this.#deck.drawCard());
       }
     }

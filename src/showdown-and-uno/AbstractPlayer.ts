@@ -1,6 +1,7 @@
 export default interface PlayerType<T> {
   set name(name: string);
   get name(): string;
+  get id(): number;
   decide(): T;
   createName(): void;
   addCard(card: T): void;
@@ -50,6 +51,9 @@ export abstract class AbstractPlayer<T> implements PlayerType<T> {
     return this.#cards.length;
   }
 
+  protected set cards(cards: T[]){
+    this.#cards=[...cards];
+  }
   protected get cards() {
     return [...this.#cards];
   }
