@@ -2,8 +2,8 @@ export default interface PlayerType<T> {
   set name(name: string);
   get name(): string;
   get id(): number;
-  decide(): T;
-  createName(): void;
+  decide(): T | null;
+  createName(exist: string[]): void;
   addCard(card: T): void;
   remainingCardsAmount(): number;
 }
@@ -19,7 +19,7 @@ export abstract class AbstractPlayer<T> implements PlayerType<T> {
   }
 
   private set id(id: number) {
-    if (!id) {
+    if (id < 0 || Number.isNaN(id)) {
       throw Error("Invalid Player's id");
     }
 
@@ -40,8 +40,8 @@ export abstract class AbstractPlayer<T> implements PlayerType<T> {
     return this.#name;
   }
 
-  abstract createName(): void;
-  abstract decide(): T;
+  abstract createName(exist: string[]): void;
+  abstract decide(): T | null;
 
   addCard(card: T): void {
     this.#cards.push(card);
@@ -51,8 +51,8 @@ export abstract class AbstractPlayer<T> implements PlayerType<T> {
     return this.#cards.length;
   }
 
-  protected set cards(cards: T[]){
-    this.#cards=[...cards];
+  protected set cards(cards: T[]) {
+    this.#cards = [...cards];
   }
   protected get cards() {
     return [...this.#cards];

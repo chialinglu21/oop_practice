@@ -1,12 +1,9 @@
-import Game from "../showdown-and-uno/showdown/game";
-import Player from "../showdown-and-uno/showdown/player";
-import AiPlayer from "./showdown/ai-player";
-import HumanPlayer from "./showdown/human-player";
+import AiPlayer from "./uno/ai-player";
+import Game from "./uno/game";
+import HumanPlayer from "./uno/human-player";
+import Player from "./uno/player";
 
 export default function run() {
-  console.log("Showdown Game");
-  console.log("==================================================");
-
   const players: Player[] = [
     new AiPlayer(1, "P1"),
     new AiPlayer(2, "P2"),

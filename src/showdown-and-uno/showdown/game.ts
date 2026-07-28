@@ -17,16 +17,19 @@ export default class Game extends AbstractGame<Card> {
   constructor(players: Player[]) {
     super(players, new Deck(), 13);
 
+    console.log("Showdown Game\n");
+    console.log("===================================================\n\n\n");
+
     this.#gamePoint = new GamePoints(this.players);
   }
 
   play() {
-    console.log("=====================開始Showdown====================");
+    console.log("=====================開始Showdown====================\n");
     let round = 1;
     while (round <= this.handSzie) {
       for (const player of this.players) {
         // - P1~P4 輪流 (Takes a turn) 出 (Show) 一張牌（此步驟彼此皆無法知曉彼此出的牌）。
-        const card = player.decide();
+        const card = player.decide() as Card;
         this.#roundDecision.push({ player, card });
       }
       // - 顯示 P1~P4 各出的牌的內容

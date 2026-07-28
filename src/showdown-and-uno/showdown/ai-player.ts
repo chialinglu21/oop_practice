@@ -5,8 +5,8 @@ import Player from "./player";
 export default class AiPlayer extends Player {
   #nameStrategy = new RandomNameStrategy();
 
-  createName(): void {
-    this.name = this.#nameStrategy.createName();
+  createName(exist: string[]): void {
+    this.name = this.#nameStrategy.createName(exist);
   }
   decide(): Card {
     const index = Math.floor(Math.random() * this.cards.length);

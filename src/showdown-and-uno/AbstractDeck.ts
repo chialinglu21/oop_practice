@@ -1,8 +1,10 @@
 export default interface DeckType<T> {
+  get cards(): T[];
   shuffle(): void;
   drawCard(): T;
+  addCard(card: T): void;
   mergeCards(cards: T[]): void;
-  clearDeck(keepCard: T): void;
+  clearDeck(keepCard: T): T[];
 }
 
 export abstract class AbstractDeck<T> implements DeckType<T> {
@@ -12,7 +14,9 @@ export abstract class AbstractDeck<T> implements DeckType<T> {
     this.#cards = this.generateCards();
   }
 
-  protected get cards(){return this.#cards}
+  get cards() {
+    return [...this.#cards];
+  }
   protected abstract generateCards(): T[];
 
   shuffle() {
@@ -30,11 +34,17 @@ export abstract class AbstractDeck<T> implements DeckType<T> {
     return card;
   }
 
+  addCard(card: T): void {
+    this.#cards.push(card);
+  }
+
   mergeCards(cards: T[]) {
-    this.#cards.concat([...cards]);
+    this.#cards = this.#cards.concat([...cards]);
   }
 
   clearDeck(keepCard: T) {
+    const mergeCards = this.#cards.filter(f=> f!== keepCard);
     this.#cards = [keepCard];
+    return mergeCards;
   }
 }

@@ -22,7 +22,9 @@ export abstract class AbstractGame<T> implements GameStrategy {
   protected get deck() {
     return this.#deck;
   }
-  protected get handSzie(){return this.#handSize}
+  protected get handSzie() {
+    return this.#handSize;
+  }
 
   start(): void {
     // 1. 請 P1~P4 為自己取名 (Name himself)
@@ -43,8 +45,11 @@ export abstract class AbstractGame<T> implements GameStrategy {
 
   protected namePlayer() {
     console.log("=== 請玩家依序取名 ===\n");
+    const existName: string[] = [];
     for (const player of this.#players) {
-      player.createName();
+      player.createName(existName);
+      existName.push(player.name);
+      console.log(`P ${player.id}: ${player.name}`);
     }
     console.log("*** 取名完成 ***\n");
   }

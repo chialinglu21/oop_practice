@@ -8,5 +8,5 @@ export default abstract class Player extends AbstractPlayer<Card> {
   }
 
   abstract decide(): Card;
-  abstract createName(): void;
+  abstract createName(exist:string[]): void;
 }

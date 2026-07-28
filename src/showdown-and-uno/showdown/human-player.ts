@@ -7,8 +7,8 @@ export default class HumanPlayer extends Player {
   #nameStrategy = new CliNameStrategy();
   #cli = new Cli();
 
-  createName(): void {
-    this.name = this.#nameStrategy.createName();
+  createName(exist: string[]): void {
+    this.name = this.#nameStrategy.createName(exist);
   }
 
   decide(): Card {

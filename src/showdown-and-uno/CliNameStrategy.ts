@@ -1,10 +1,10 @@
-import NameStrategy from "./NameStrategy";
+import { BasedNameStrategy } from "./NameStrategy";
 import Cli from "./utils/Cli.util";
 
-export default class CliNameStrategy implements NameStrategy {
+export default class CliNameStrategy extends BasedNameStrategy {
   #cli = new Cli();
 
-  createName(): string {
+  naming(): string {
     let input = "";
     while (input.length === 0) {
       input = this.#cli.promptSync(`請輸入你的名字：`);
