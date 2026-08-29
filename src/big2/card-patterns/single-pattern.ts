@@ -19,4 +19,10 @@ export default class SinglePattern extends CardPatternType {
 
     return cardCompare(this.cards[0], hand.cards[0]) === this.cards[0];
   }
+
+  protected clone(cards: Card[]): CardPatternType {
+    const match = new SinglePattern(this.next);
+    match.setCards(cards);
+    return match;
+  }
 }

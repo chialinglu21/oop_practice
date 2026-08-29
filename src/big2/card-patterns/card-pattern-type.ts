@@ -32,13 +32,17 @@ export default abstract class CardPatternType {
   
   identify(cards: Card[]): CardPatternType|null {
     if(this.matchType(cards)){
-      this.#cards=[...cards];
-      return this;
+      return this.clone(cards);
     }else{
-      return this.next === null? null : this.next.identify(cards); 
+      return this.next === null? null : this.next.identify(cards);
     }
   }
-  
+
+  protected setCards(cards: Card[]): void {
+    this.#cards = [...cards];
+  }
+
   abstract matchType(cards: Card[]): boolean;
   abstract beat(hand: CardPatternType): boolean;
+  protected abstract clone(cards: Card[]): CardPatternType;
 }

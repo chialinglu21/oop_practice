@@ -1,14 +1,22 @@
-import * as fs from "node:fs";
 import Card from "../card";
-import { formatInvalidName, formatNamePrompt, formatPlayPrompt } from "../utils/print-util";
-import Player from "./player";
+import CardPatternType from "../card-patterns/card-pattern-type";
+import { formatInvalidName } from "../utils/print-util";
 import { sortedHand } from "../utils/card-util";
+import { LineSource } from "../utils/line-source";
+import Player from "./player";
 
 export default class HumanPlayer extends Player {
+  #input: LineSource;
+
+  constructor(index: number, pattern: CardPatternType, input: LineSource) {
+    super(index, pattern);
+    this.#input = input;
+  }
+
   setName(): void {
     let named = false;
     while (!named) {
-      const answer = this.promptSync(formatNamePrompt());
+      const answer = this.#input.nextLine();
       try {
         this.name = answer;
         named = true;
@@ -20,25 +28,18 @@ export default class HumanPlayer extends Player {
 
   decide(): Card[] | "PASS" {
     const sorted = sortedHand(this.cards);
+    const answer = this.#input.nextLine().trim();
 
-    const answer = this.promptSync(formatPlayPrompt());
-    if (answer.trim().toUpperCase() === "-1" || answer.trim().toUpperCase() === "PASS") {
+    if (answer.toUpperCase() === "-1" || answer.toUpperCase() === "PASS") {
       return "PASS";
     }
 
-    return answer
-      .trim()
+    const indices = answer
       .split(/\s+/)
       .filter((token) => token.length > 0)
       .map((token) => Number(token))
-      .filter((index) => Number.isInteger(index) && index >= 0 && index < sorted.length)
-      .map((index) => sorted[index]);
-  }
+      .filter((index) => Number.isInteger(index) && index >= 0 && index < sorted.length);
 
-  private promptSync(message: string): string {
-    process.stdout.write(message);
-    const buffer = Buffer.alloc(1024);
-    const bytesRead = fs.readSync(0, buffer, 0, buffer.length, null);
-    return buffer.toString("utf8", 0, bytesRead).trim();
+    return [...new Set(indices)].sort((a, b) => a - b).map((index) => sorted[index]);
   }
 }

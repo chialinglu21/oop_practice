@@ -2,10 +2,8 @@ import Card from "./card";
 import CardPatternType from "./card-patterns/card-pattern-type";
 import Deck from "./deck";
 import Player from "./players/player";
-import { sortedHand } from "./utils/card-util";
 import {
   formatGameOver,
-  formatHandTable,
   formatIllegalPass,
   formatInvalidPattern,
   formatPass,
@@ -16,15 +14,16 @@ import {
 
 export default class Game {
   #players: Player[]; // {4}
-  #deck: Deck = new Deck();
-  #topPlay: CardPatternType | null;
+  #deck: Deck;
+  #topPlay: CardPatternType | null = null;
   #topPlayer: Player | null = null;
   #round: number = 0;
   #currentPlayer: Player | null = null;
   #winner: Player | null = null;
 
-  constructor(players: Player[]) {
+  constructor(players: Player[], deck: Deck = new Deck()) {
     this.#players = players;
+    this.#deck = deck;
   }
 
   start(): void {
@@ -48,7 +47,6 @@ export default class Game {
   }
 
   private setupGameCards(): void {
-    this.#deck.shuffle();
     while (this.#deck.cards.length > 0) {
       for (const player of this.#players) {
         player.addCard(this.#deck.deal());
@@ -63,8 +61,8 @@ export default class Game {
     // 每一回合結束之後，檯面上的牌會被清空，意即，清空頂牌。
     // 不斷地進入下一回合，直到有任一玩家將所有的手牌打完為止，此時遊戲將立刻結束，並且宣告此玩家為遊戲的贏家 (Winner)。
     do {
-      this.playThisRound();
       this.startNewRound();
+      this.playThisRound();
     } while (this.#winner == null);
   }
 
@@ -77,23 +75,6 @@ export default class Game {
 
     this.setTopPlayer(firstPlayer);
     this.setCurrentPlayer(firstPlayer);
-
-    // let firstPlay: CardPatternType | null = null;
-    // while (firstPlay === null) {
-    //   const play = firstPlayer.play();
-    //   if (play === "PASS") {
-    //     console.log(formatIllegalPass());
-    //     continue;
-    //   }
-    //
-    //   if (!this.startCheck(play.cards)) {
-    //     console.log(formatInvalidPattern());
-    //     continue;
-    //   }
-    //
-    //   firstPlay = play;
-    // }
-    // this.winTopPlayBeat(firstPlay, firstPlayer);
   }
 
   private startCheck(cards: Card[]) {
@@ -109,11 +90,10 @@ export default class Game {
       throw new Error("Internal Error - 沒有設定頂牌玩家");
     }
 
-    this.showCurrentPlayerHandCards(this.#currentPlayer.cards);
+    console.log(formatTurnAnnouncement(this.#currentPlayer.name));
 
     do {
-      let newPlay: CardPatternType | "PASS";
-      newPlay = this.#currentPlayer.play();
+      const newPlay = this.#currentPlayer.play(this.#topPlay);
 
       // 1. Top Player 在新一輪出的第一副手牌，且不能 PASS
       if (this.#currentPlayer.index == this.#topPlayer.index && !this.#topPlay) {
@@ -123,12 +103,13 @@ export default class Game {
         }
 
         // 第一輪的第一副牌需有梅花3
-        if (this.#round === 0 && !this.startCheck(newPlay.cards)) {
+        if (this.#round === 1 && !this.startCheck(newPlay.cards)) {
           console.log(formatInvalidPattern());
           continue;
         }
 
         this.changeTopPlay(newPlay, this.#currentPlayer);
+        continue;
       }
 
       // 2.Current Player 出牌決鬥 Top Play
@@ -145,12 +126,7 @@ export default class Game {
 
         this.winTopPlayBeat(newPlay, this.#currentPlayer);
       }
-    } while (this.#currentPlayer?.index != this.#topPlayer.index && !this.#winner);
-  }
-
-  private showCurrentPlayerHandCards(cards: Card[]) {
-    const sorted = sortedHand(cards);
-    console.log(formatHandTable(sorted));
+    } while ((!this.#topPlay || this.#currentPlayer?.index != this.#topPlayer.index) && !this.#winner);
   }
 
   private clearTopPlay(): void {
@@ -189,10 +165,14 @@ export default class Game {
       throw new Error("Internal Error - 沒有現任玩家，無法設定下一個玩家");
     }
 
-    const nextIndex = (this.#currentPlayer.index + 1) % 4;
+    const nextIndex = (this.#currentPlayer.index + 1) % this.#players.length;
     const nextPlayer = this.#players[nextIndex];
     this.setCurrentPlayer(nextPlayer);
-    console.log(formatTurnAnnouncement(nextPlayer.name));
+
+    // 若下一位玩家就是 Top Player，代表本回合已結束，該玩家的出牌提示會在下一回合開始時印出，這裡不重複印。
+    if (!this.#topPlayer || nextPlayer.index !== this.#topPlayer.index) {
+      console.log(formatTurnAnnouncement(nextPlayer.name));
+    }
   }
 
   private winTopPlayBeat(currentPlay: CardPatternType, currentPlayer: Player): void {
@@ -208,7 +188,12 @@ export default class Game {
   private changeTopPlay(currentPlay: CardPatternType, currentPlayer: Player): void {
     console.log(formatPlay(currentPlayer.name, currentPlay.cardType, currentPlay.cards));
     this.setTopPlay(currentPlay);
-    this.checkHandCardsEmpty(currentPlayer);
+    currentPlayer.removeCards(currentPlay.cards);
+
+    if (this.checkHandCardsEmpty(currentPlayer)) {
+      return;
+    }
+
     this.nextPlayer();
   }
 

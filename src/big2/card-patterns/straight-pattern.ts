@@ -9,7 +9,7 @@ export default class StraightPattern extends CardPatternType {
   }
 
   matchType(cards: Card[]): boolean {
-    // 任何連續數字的五張牌；例如：3-4-5-6-7、10-J-Q-K-A、J-Q-K-A-2，或是 K-A-2-3-4
+    // 任何連續數字的五張牌（可循環銜接）；例如：3-4-5-6-7、10-J-Q-K-A、J-Q-K-A-2、K-A-2-3-4，或是 2-3-4-5-6
     if (cards.length !== 5) {
       return false;
     }
@@ -38,5 +38,11 @@ export default class StraightPattern extends CardPatternType {
     const thisHighest = this.cards.reduce(cardCompare);
     const handHighest = hand.cards.reduce(cardCompare);
     return cardCompare(thisHighest, handHighest) === thisHighest;
+  }
+
+  protected clone(cards: Card[]): CardPatternType {
+    const match = new StraightPattern(this.next!);
+    match.setCards(cards);
+    return match;
   }
 }

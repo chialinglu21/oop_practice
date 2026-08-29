@@ -27,6 +27,12 @@ export default class FullHousePattern extends CardPatternType {
     return RANK_ORDER.indexOf(this.tripleRank(this.cards)) > RANK_ORDER.indexOf(this.tripleRank(hand.cards));
   }
 
+  protected clone(cards: Card[]): CardPatternType {
+    const match = new FullHousePattern(this.next);
+    match.setCards(cards);
+    return match;
+  }
+
   private groupByRank(cards: Card[]): Map<Rank, number> {
     const counts = new Map<Rank, number>();
     for (const card of cards) {

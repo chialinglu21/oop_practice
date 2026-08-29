@@ -1,6 +1,7 @@
 import Card from "../card";
 import CardPatternType from "../card-patterns/card-pattern-type";
-import { formatInvalidPattern } from "../utils/print-util";
+import { sortedHand } from "../utils/card-util";
+import { formatHandTable, formatInvalidPattern } from "../utils/print-util";
 
 export default abstract class Player {
   #name: string = "";
@@ -43,10 +44,12 @@ export default abstract class Player {
     return [...this.#cards];
   }
 
-  play(): CardPatternType | "PASS" {
-    let decision = null;
+  play(topPlay: CardPatternType | null): CardPatternType | "PASS" {
+    let decision: CardPatternType | "PASS" | null = null;
     while (decision === null) {
-      const result = this.decide();
+      console.log(formatHandTable(sortedHand(this.cards)));
+
+      const result = this.decide(topPlay);
 
       if (result === "PASS") {
         decision = result;
@@ -61,11 +64,21 @@ export default abstract class Player {
     return decision;
   }
 
-  abstract decide(): Card[] | "PASS";
+  abstract decide(topPlay: CardPatternType | null): Card[] | "PASS";
   abstract setName(): void;
 
   addCard(card: Card): void {
     this.#cards.push(card);
+  }
+
+  removeCards(cards: Card[]): void {
+    for (const card of cards) {
+      const index = this.#cards.indexOf(card);
+      if (index === -1) {
+        throw new Error("[Player] Card not in hand");
+      }
+      this.#cards.splice(index, 1);
+    }
   }
 
   protected validateCardPattern(cards: Card[]): CardPatternType | null {

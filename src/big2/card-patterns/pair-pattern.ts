@@ -23,4 +23,10 @@ export default class PairPattern extends CardPatternType {
     const handHighest = cardCompare(hand.cards[0], hand.cards[1]);
     return cardCompare(thisHighest, handHighest) === thisHighest;
   }
+
+  protected clone(cards: Card[]): CardPatternType {
+    const match = new PairPattern(this.next!);
+    match.setCards(cards);
+    return match;
+  }
 }

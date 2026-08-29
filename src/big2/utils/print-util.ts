@@ -1,7 +1,7 @@
 import Card, { Suit } from "../card";
 import { CardPattern } from "../card-patterns/card-pattern-type";
 
-const SUIT_LABEL: Record<Suit, string> = {
+export const SUIT_LABEL: Record<Suit, string> = {
   CLUB: "C",
   DIAMOND: "D",
   HEART: "H",
@@ -52,14 +52,6 @@ export function formatGameOver(winnerName: string): string {
   return `遊戲結束，遊戲的勝利者為 ${winnerName}`;
 }
 
-export function formatNamePrompt(): string {
-  return "請輸入您的名字：";
-}
-
 export function formatInvalidName(): string {
   return "名字格式不正確，請重新輸入。";
-}
-
-export function formatPlayPrompt(): string {
-  return "請輸入要出的牌的編號（以空白分隔），PASS 請輸入 -1：";
 }

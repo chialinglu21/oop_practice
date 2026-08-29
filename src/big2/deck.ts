@@ -1,13 +1,16 @@
-import Card, { Suit } from "./card";
-import { RANK_ORDER } from "./utils/card-util";
-
-const SUITS: Suit[] = ["CLUB", "DIAMOND", "HEART", "SPADE"];
+import Card from "./card";
+import { RANK_ORDER, SUIT_ORDER } from "./utils/card-util";
 
 export default class Deck {
   #cards: Card[] = [];
 
-  constructor() {
-    for (const suit of SUITS) {
+  constructor(cards?: Card[]) {
+    if (cards) {
+      this.#cards = [...cards];
+      return;
+    }
+
+    for (const suit of SUIT_ORDER) {
       for (const rank of RANK_ORDER) {
         this.#cards.push(new Card(suit, rank));
       }
