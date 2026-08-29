@@ -1,17 +1,35 @@
-import Card from "./card";
+import Card, { Suit } from "./card";
+import { RANK_ORDER } from "./utils/card-util";
+
+const SUITS: Suit[] = ["CLUB", "DIAMOND", "HEART", "SPADE"];
 
 export default class Deck {
   #cards: Card[] = [];
+
+  constructor() {
+    for (const suit of SUITS) {
+      for (const rank of RANK_ORDER) {
+        this.#cards.push(new Card(suit, rank));
+      }
+    }
+  }
 
   get cards() {
     return [...this.#cards];
   }
 
   deal(): Card {
-    throw new Error("Not implemented");
+    const card = this.#cards.pop();
+    if (!card) {
+      throw new Error("牌堆裡沒有牌！！");
+    }
+    return card;
   }
 
   shuffle(): void {
-    throw new Error("Not implemented");
+    for (let i = this.#cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [this.#cards[i], this.#cards[j]] = [this.#cards[j], this.#cards[i]];
+    }
   }
 }

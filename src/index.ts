@@ -1,3 +1,3 @@
-import showdownAndUno from "./showdown-and-uno/";
+import big2 from "./big2";
 
-showdownAndUno();
+big2();
