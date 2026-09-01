@@ -7,7 +7,8 @@ import Game from "./game";
 import HumanPlayer from "./players/human-player";
 import Player from "./players/player";
 import { parseCards } from "./utils/card-util";
-import { ArrayLineSource } from "./utils/line-source";
+import { ArrayInputSource } from "./utils/input-source";
+import { BufferedOutputSink } from "./utils/output-sink";
 
 export default function run(input: string): string {
   const lines = input.split(/\r?\n/);
@@ -17,28 +18,16 @@ export default function run(input: string): string {
 
   const [deckLine, ...rest] = lines;
   const deck = new Deck(parseCards(deckLine));
-  const lineSource = new ArrayLineSource(rest);
+  const inputSource = new ArrayInputSource(rest);
+  const output = new BufferedOutputSink();
 
   const cardPatternChain = new SinglePattern(new PairPattern(new StraightPattern(new FullHousePattern(null))));
 
   const players: Player[] = [];
   for (let index = 0; index < 4; index++) {
-    players.push(new HumanPlayer(index, cardPatternChain, lineSource));
+    players.push(new HumanPlayer(index, cardPatternChain, inputSource, output));
   }
 
-  const game = new Game(players, deck);
-
-  const logs: string[] = [];
-  const originalLog = console.log;
-  console.log = (message?: unknown): void => {
-    logs.push(String(message));
-  };
-
-  try {
-    game.start();
-  } finally {
-    console.log = originalLog;
-  }
-
-  return logs.join("\n") + "\n";
+  new Game(players, output, deck).start();
+  return output.toString();
 }

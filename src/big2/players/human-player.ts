@@ -2,14 +2,15 @@ import Card from "../card";
 import CardPatternType from "../card-patterns/card-pattern-type";
 import { formatInvalidName } from "../utils/print-util";
 import { sortedHand } from "../utils/card-util";
-import { LineSource } from "../utils/line-source";
 import Player from "./player";
+import { InputSource } from "../utils/input-source";
+import { OutputSink } from "../utils/output-sink";
 
 export default class HumanPlayer extends Player {
-  #input: LineSource;
+  #input: InputSource;
 
-  constructor(index: number, pattern: CardPatternType, input: LineSource) {
-    super(index, pattern);
+  constructor(index: number, pattern: CardPatternType, input: InputSource, output: OutputSink) {
+    super(index, pattern, output);
     this.#input = input;
   }
 
@@ -21,7 +22,7 @@ export default class HumanPlayer extends Player {
         this.name = answer;
         named = true;
       } catch {
-        console.log(formatInvalidName());
+        this.output.write(formatInvalidName());
       }
     }
   }

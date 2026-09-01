@@ -2,6 +2,7 @@ import Card from "./card";
 import CardPatternType from "./card-patterns/card-pattern-type";
 import Deck from "./deck";
 import Player from "./players/player";
+import { OutputSink } from "./utils/output-sink";
 import {
   formatGameOver,
   formatIllegalPass,
@@ -20,10 +21,12 @@ export default class Game {
   #round: number = 0;
   #currentPlayer: Player | null = null;
   #winner: Player | null = null;
+  #output: OutputSink;
 
-  constructor(players: Player[], deck: Deck = new Deck()) {
+  constructor(players: Player[], output: OutputSink, deck: Deck = new Deck()) {
     this.#players = players;
     this.#deck = deck;
+    this.#output = output;
   }
 
   start(): void {
@@ -90,7 +93,7 @@ export default class Game {
       throw new Error("Internal Error - 沒有設定頂牌玩家");
     }
 
-    console.log(formatTurnAnnouncement(this.#currentPlayer.name));
+    this.#output.write(formatTurnAnnouncement(this.#currentPlayer.name));
 
     do {
       const newPlay = this.#currentPlayer.play(this.#topPlay);
@@ -98,13 +101,13 @@ export default class Game {
       // 1. Top Player 在新一輪出的第一副手牌，且不能 PASS
       if (this.#currentPlayer.index == this.#topPlayer.index && !this.#topPlay) {
         if (newPlay === "PASS") {
-          console.log(formatIllegalPass());
+          this.#output.write(formatIllegalPass());
           continue;
         }
 
         // 第一輪的第一副牌需有梅花3
         if (this.#round === 1 && !this.startCheck(newPlay.cards)) {
-          console.log(formatInvalidPattern());
+          this.#output.write(formatInvalidPattern());
           continue;
         }
 
@@ -120,7 +123,7 @@ export default class Game {
         }
 
         if (!this.beat(newPlay)) {
-          console.log(formatInvalidPattern());
+          this.#output.write(formatInvalidPattern());
           continue;
         }
 
@@ -156,7 +159,7 @@ export default class Game {
   private startNewRound(): void {
     this.#round += 1;
     this.clearTopPlay();
-    console.log(formatRoundStart());
+    this.#output.write(formatRoundStart());
   }
 
   private nextPlayer(): void {
@@ -171,7 +174,7 @@ export default class Game {
 
     // 若下一位玩家就是 Top Player，代表本回合已結束，該玩家的出牌提示會在下一回合開始時印出，這裡不重複印。
     if (!this.#topPlayer || nextPlayer.index !== this.#topPlayer.index) {
-      console.log(formatTurnAnnouncement(nextPlayer.name));
+      this.#output.write(formatTurnAnnouncement(nextPlayer.name));
     }
   }
 
@@ -181,12 +184,12 @@ export default class Game {
   }
 
   private pass(player: Player): void {
-    console.log(formatPass(player.name));
+    this.#output.write(formatPass(player.name));
     this.nextPlayer();
   }
 
   private changeTopPlay(currentPlay: CardPatternType, currentPlayer: Player): void {
-    console.log(formatPlay(currentPlayer.name, currentPlay.cardType, currentPlay.cards));
+    this.#output.write(formatPlay(currentPlayer.name, currentPlay.cardType, currentPlay.cards));
     this.setTopPlay(currentPlay);
     currentPlayer.removeCards(currentPlay.cards);
 
@@ -213,6 +216,6 @@ export default class Game {
     if (!this.#winner) {
       throw new Error("Internal Error - 目前沒有贏家，遊戲還沒結束");
     }
-    console.log(formatGameOver(this.#winner.name));
+    this.#output.write(formatGameOver(this.#winner.name));
   }
 }

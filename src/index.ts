@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-import big2 from "./big2";
+import playCli from "./big2/cli";
 
-const input = readFileSync(0, "utf8");
-process.stdout.write(big2(input));
+playCli();
