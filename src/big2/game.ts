@@ -12,6 +12,7 @@ import {
   formatRoundStart,
   formatTurnAnnouncement,
 } from "./utils/print-util";
+import { RandomShuffler, Shuffler } from "./utils/shuffler";
 
 export default class Game {
   #players: Player[]; // {4}
@@ -22,11 +23,18 @@ export default class Game {
   #currentPlayer: Player | null = null;
   #winner: Player | null = null;
   #output: OutputSink;
+  #shuffler: Shuffler;
 
-  constructor(players: Player[], output: OutputSink, deck: Deck = new Deck()) {
+  constructor(
+    players: Player[],
+    output: OutputSink,
+    deck: Deck = new Deck(),
+    shuffler: Shuffler = new RandomShuffler(),
+  ) {
     this.#players = players;
     this.#deck = deck;
     this.#output = output;
+    this.#shuffler = shuffler;
   }
 
   start(): void {
@@ -50,6 +58,7 @@ export default class Game {
   }
 
   private setupGameCards(): void {
+    this.#shuffler.shuffle(this.#deck);
     while (this.#deck.cards.length > 0) {
       for (const player of this.#players) {
         player.addCard(this.#deck.deal());

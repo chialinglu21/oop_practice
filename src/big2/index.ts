@@ -9,6 +9,7 @@ import Player from "./players/player";
 import { parseCards } from "./utils/card-util";
 import { ArrayInputSource } from "./utils/input-source";
 import { BufferedOutputSink } from "./utils/output-sink";
+import { IdentityShuffler } from "./utils/shuffler";
 
 export default function run(input: string): string {
   const lines = input.split(/\r?\n/);
@@ -28,6 +29,6 @@ export default function run(input: string): string {
     players.push(new HumanPlayer(index, cardPatternChain, inputSource, output));
   }
 
-  new Game(players, output, deck).start();
+  new Game(players, output, deck, new IdentityShuffler()).start();
   return output.toString();
 }

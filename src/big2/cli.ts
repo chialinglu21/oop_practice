@@ -11,8 +11,6 @@ import { ConsoleOutputSink } from "./utils/output-sink";
 
 export default function playCli(): void {
   const deck = new Deck();
-  deck.shuffle();
-
   const lineSource = new StdinInputSource();
   const output = new ConsoleOutputSink();
   const cardPatternChain = new SinglePattern(new PairPattern(new StraightPattern(new FullHousePattern(null))));
